@@ -8,7 +8,7 @@ it('will render a content part', function() {
         'slug' => 'banner',
         'location' => 'header',
         'content' => [
-            'test_part_field' => 'Testing'
+            'header_text' => 'Testing'
         ]
     ]);
 

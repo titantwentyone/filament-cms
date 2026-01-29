@@ -2,7 +2,7 @@
 
 namespace Titantwentyone\FilamentCMS\Filament\Resources\PartResource\Pages;
 
-use Filament\Pages\Actions\DeleteAction;
+use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Titantwentyone\FilamentCMS\Filament\Resources\Concerns\RendersView;
 use Titantwentyone\FilamentCMS\Filament\Resources\PartResource;

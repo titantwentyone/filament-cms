@@ -3,17 +3,17 @@
   "description": "Basic framework for providing dynamic pages and posts",
   "type": "library",
   "require-dev": {
-    "orchestra/testbench": "^8.0",
-    "phpunit/phpunit": "^10.0",
-    "pestphp/pest-plugin-livewire": "^2.0",
-    "pestphp/pest-plugin-laravel": "^2.0",
-    "pestphp/pest": "^2.0",
+    "orchestra/testbench": "^10",
+    "phpunit/phpunit": "^12",
+    "pestphp/pest-plugin-livewire": "^4.0",
+    "pestphp/pest-plugin-laravel": "^4.0",
+    "pestphp/pest": "^4.0",
     "laravel/sail": "^1.0",
     "timacdonald/log-fake": "^2.1"
   },
   "require": {
-    "php": "^8.2",
-    "filament/filament": "^3.0"
+    "php": "^8.4",
+    "filament/filament": "^4.0"
   },
   "license": "MIT",
   "autoload": {

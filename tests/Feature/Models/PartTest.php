@@ -6,7 +6,7 @@ it('will render a part when part_views is given as an array', function() {
         'slug' => 'banner',
         'location' => 'header',
         'content' => [
-            'test_part_field' => 'this is text in a banner'
+            'header_text' => 'this is text in a banner'
         ]
     ]);
 

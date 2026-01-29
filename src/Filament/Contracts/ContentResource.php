@@ -2,9 +2,13 @@
 
 namespace Titantwentyone\FilamentCMS\Filament\Contracts;
 
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms;
 use Filament\Forms\Components;
 use Filament\Resources\Pages\PageRegistration;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 use Filament\Tables;
 use Filament\Resources\Pages\CreateRecord;
@@ -15,22 +19,22 @@ use Tests\Fixtures\App\Models\Page;
 
 abstract class ContentResource extends Resource
 {
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $navigationGroup = 'Content';
-    public static function form(Forms\Form $form): Forms\Form
+    protected static \UnitEnum|string|null $navigationGroup = 'Content';
+    public static function form(Schema $form): Schema
     {
         $model = static::$model;
 
         return $form
             ->schema([
-                Components\Grid::make()
+                Grid::make()
                     ->columns(1)
                     ->schema(static::headerForm()),
-                Components\Grid::make()
+                Grid::make()
                     ->columns(1)
                     ->schema($model::form()),
-                Forms\Components\Grid::make()
+                Grid::make()
                     ->columns(1)
                     ->schema(static::footerForm())
             ]);
@@ -95,10 +99,10 @@ abstract class ContentResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+                DeleteBulkAction::make(),
             ]);
     }
 }

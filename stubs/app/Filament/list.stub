@@ -2,8 +2,8 @@
 
 namespace {{ namespace }};
 
+use Filament\Actions\CreateAction;
 use {{ resource }};
-use Filament\Pages\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class List{{ model_plural }} extends ListRecords
@@ -13,7 +13,7 @@ class List{{ model_plural }} extends ListRecords
     protected function getActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
         ];
     }
 }

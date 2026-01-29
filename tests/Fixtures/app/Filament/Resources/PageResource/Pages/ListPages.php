@@ -2,8 +2,8 @@
 
 namespace Tests\Fixtures\App\Filament\Resources\PageResource\Pages;
 
+use Filament\Actions\CreateAction;
 use Tests\Fixtures\App\Filament\Resources\PageResource;
-use Filament\Pages\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListPages extends ListRecords
@@ -13,7 +13,7 @@ class ListPages extends ListRecords
     protected function getActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
         ];
     }
 }

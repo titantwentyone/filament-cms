@@ -2,8 +2,8 @@
 
 namespace Tests\Fixtures\App\Filament\Resources\PageResource\Pages;
 
+use Filament\Actions\DeleteAction;
 use Tests\Fixtures\App\Filament\Resources\PageResource;
-use Filament\Pages\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Titantwentyone\FilamentCMS\Filament\Resources\Concerns\RendersView;
 
@@ -16,7 +16,7 @@ class EditPage extends EditRecord
     protected function getActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 }

@@ -2,8 +2,8 @@
 
 namespace {{ namespace }};
 
+use Filament\Actions\DeleteAction;
 use {{ resource }};
-use Filament\Pages\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Titantwentyone\FilamentCMS\Filament\Resources\Concerns\RendersView;
 
@@ -16,7 +16,7 @@ class Edit{{ model }} extends EditRecord
     protected function getActions(): array
     {
         return [
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 }

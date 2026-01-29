@@ -2,15 +2,13 @@
 
 namespace Titantwentyone\FilamentCMS\Filament\Resources;
 
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
-use PHPUnit\Framework\Attributes\CodeCoverageIgnore;
 use Titantwentyone\FilamentCMS\Filament\Resources\Concerns\RendersView;
 use Titantwentyone\FilamentCMS\Filament\Resources\PartResource\Pages;
 use Titantwentyone\FilamentCMS\Models\Part;
@@ -21,7 +19,7 @@ class PartResource extends Resource
 
     protected static ?string $slug = 'parts';
 
-    protected static ?string $navigationGroup = 'Content';
+    protected static \UnitEnum|string|null $navigationGroup = 'Content';
 
     protected static ?string $recordTitleAttribute = 'id';
 
@@ -29,16 +27,16 @@ class PartResource extends Resource
 
     protected static ?int $navigationSort = 999;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $form): Schema
     {
         return $form
             ->schema([
                 TextInput::make('slug')
                     ->afterStateUpdated(fn($component, $state) => $component->state(Str::of($state)->lower()->slug())),
                 Select::make('location')
-                    ->options(config('filament-cms.part_locations'))
+                    ->options( array_combine(config('filament-cms.part_locations'), config('filament-cms.part_locations')))
                     ->reactive(),
-                Section::make('fields')
+                \Filament\Schemas\Components\Section::make('fields')
                     ->reactive()
                     ->statePath('content')
                     ->schema(function($get) {
@@ -73,7 +71,6 @@ class PartResource extends Resource
         ];
     }
 
-    #[CodeCoverageIgnore]
     public static function getGloballySearchableAttributes(): array
     {
         return [];

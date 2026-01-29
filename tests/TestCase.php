@@ -9,18 +9,22 @@ use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
 use Filament\Infolists\InfolistsServiceProvider;
 use Filament\Notifications\NotificationsServiceProvider;
+use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithViews;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\LivewireServiceProvider;
+use Orchestra\Testbench\Attributes\WithMigration;
+use Orchestra\Workbench\WorkbenchServiceProvider;
 use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 use Tests\Fixtures\App\Models\PageWithArgs;
 use Tests\Fixtures\App\Models\PageWithRootPrefix;
 use Titantwentyone\FilamentCMS\FilamentCMSServiceProvider;
 use Titantwentyone\FilamentCMS\PartPanelProvider;
 
+#[WithMigration]
 class TestCase extends \Orchestra\Testbench\TestCase
 {
     use RefreshDatabase;
@@ -44,16 +48,18 @@ class TestCase extends \Orchestra\Testbench\TestCase
             FilamentServiceProvider::class,
             FormsServiceProvider::class,
             InfolistsServiceProvider::class,
-            LivewireServiceProvider::class,
             NotificationsServiceProvider::class,
             //SpatieLaravelSettingsPluginServiceProvider::class,
             //SpatieLaravelTranslatablePluginServiceProvider::class,
+            SchemasServiceProvider::class,
             SupportServiceProvider::class,
             TablesServiceProvider::class,
             WidgetsServiceProvider::class,
+            WorkbenchServiceProvider::class,
 
             FilamentCMSServiceProvider::class,
             \Tests\ResourceServiceProvider::class,
+            LivewireServiceProvider::class,
 //            PartPanelProvider::class
         ];
     }
@@ -61,7 +67,6 @@ class TestCase extends \Orchestra\Testbench\TestCase
     protected function defineDatabaseMigrations()
     {
         $this->loadMigrationsFrom(__DIR__.'/Fixtures/database/migrations');
-        $this->loadLaravelMigrations();
     }
 
     protected function defineEnvironment($app)

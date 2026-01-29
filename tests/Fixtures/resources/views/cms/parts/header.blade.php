@@ -1,1 +1,1 @@
-{!! $part->content['test_part_field'] !!}
+{!! $part->content['header_text'] !!}

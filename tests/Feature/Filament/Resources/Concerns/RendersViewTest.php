@@ -43,7 +43,7 @@ it('will create temp files for content in storage for css parsing', function() {
     expect(Tests\Fixtures\App\Models\Page::count())->toBe(1);
 
     expect($fake_disk->exists('/test-page.blade.php'))->toBeTrue();
-    expect($fake_disk->get('/test-page.blade.php'))->toBe('hello');
+    expect($fake_disk->get('/test-page.blade.php'))->toBe('<p>hello</p>');
 
 })
 ->covers(\Titantwentyone\FilamentCMS\Filament\Resources\Concerns\RendersView::class);
@@ -81,13 +81,18 @@ it('will create temp files for parts in storage for css parsing', function () {
         'location' => 'header',
         'slug' => 'test-part',
         'content' => [
-            'test_part_field' => 'Testing'
+            'header_text' => 'Testing'
         ]
     ]);
 
     \Pest\Livewire\livewire(\Titantwentyone\FilamentCMS\Filament\Resources\PartResource\Pages\CreatePart::class)
         ->fillForm($part->attributesToArray())
-        ->call('create');
+        ->assertSchemaComponentExists('location', checkComponentUsing: function(\Filament\Forms\Components\Select $field) {
+            dump($field->getOptions());
+            return true;
+        })
+        ->call('create')
+        ->assertHasNoErrors();
 
     expect(\Titantwentyone\FilamentCMS\Models\Part::count())->toBe(1);
 

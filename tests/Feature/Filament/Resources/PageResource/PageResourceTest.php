@@ -83,12 +83,12 @@ it('displays the table', function () {
             return $column->isSearchable() &&
                 $column->isSortable();
         })
-        ->assertTableColumnExists('is_root', function(\Filament\Forms\Components\Toggle $field) {
+        ->assertTableColumnExists('is_root', function(\Filament\Tables\Columns\ToggleColumn $field) {
             return $field->getOnIcon() == 'heroicon-o-home' &&
                 $field->getOffIcon() == 'heroicon-o-home' &&
                 $field->getOnColor() == 'success';
         })
-        ->assertTableColumnExists('is_published', function(\Filament\Forms\Components\Toggle $field) {
+        ->assertTableColumnExists('is_published', function(\Filament\Tables\Columns\ToggleColumn $field) {
             return $field->getOnIcon() == 'heroicon-o-bolt' &&
                 $field->getOffIcon() == 'heroicon-o-bolt' &&
                 $field->getOnColor() == 'success';

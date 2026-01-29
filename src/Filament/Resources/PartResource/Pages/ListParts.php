@@ -2,7 +2,7 @@
 
 namespace Titantwentyone\FilamentCMS\Filament\Resources\PartResource\Pages;
 
-use Filament\Pages\Actions\CreateAction;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Titantwentyone\FilamentCMS\Filament\Resources\PartResource;
 
